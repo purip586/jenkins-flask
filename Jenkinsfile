@@ -4,11 +4,11 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/<your-username>/flask-jenkins-demo.git'
+                git branch: 'main', url: 'https://github.com/purip586/jenkins-flask.git'
             }
         }
 
-        stage('Install Dependencies') {
+        stage('Install dependencies') {
             steps {
                 sh '''
                     python3 -m venv venv
@@ -27,11 +27,11 @@ pipeline {
             }
         }
 
-        stage('Deploy') {
+        stage('Deploy Locally') {
             steps {
                 sh '''
-                    echo "Starting Flask app..."
-                    pkill -f "python3 app.py" || true
+                    echo "Restarting Flask app..."
+                    pkill -f "python app.py" || true
                     nohup venv/bin/python app.py > app.log 2>&1 &
                 '''
             }
@@ -40,10 +40,10 @@ pipeline {
 
     post {
         success {
-            echo "✅ Deployment Successful!"
+            echo "✅ Flask app deployed successfully on localhost:5000"
         }
         failure {
-            echo "❌ Deployment Failed!"
+            echo "❌ Build failed!"
         }
     }
 }
